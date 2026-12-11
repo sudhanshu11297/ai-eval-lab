@@ -1,0 +1,262 @@
+{
+  "name": "rag-nimbus-v1",
+  "description": "RAG evaluation set over the fictional NimbusDB docs in rag/docs. relevant_docs are the ground-truth labels for retrieval precision/recall.",
+  "version": 1,
+  "cases": [
+    {
+      "id": "rag-001",
+      "category": "rag",
+      "difficulty": "easy",
+      "question": "What is the default shard size limit in NimbusDB?",
+      "expected_answer": "The default shard size limit is 512 MB; larger shards split automatically.",
+      "key_facts": [
+        "512"
+      ],
+      "relevant_docs": [
+        "overview.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-002",
+      "category": "rag",
+      "difficulty": "easy",
+      "question": "Which port serves NimbusDB's Prometheus metrics?",
+      "expected_answer": "Metrics are served on port 7480 at /metrics (the HTTP admin API port).",
+      "key_facts": [
+        "7480"
+      ],
+      "relevant_docs": [
+        "installation.md",
+        "monitoring.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-003",
+      "category": "rag",
+      "difficulty": "medium",
+      "question": "How many node failures per shard can a NimbusDB cluster with replication factor 3 tolerate?",
+      "expected_answer": "It tolerates the loss of one node per shard without losing availability.",
+      "key_facts": [
+        "one|1 node"
+      ],
+      "relevant_docs": [
+        "replication.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-004",
+      "category": "rag",
+      "difficulty": "medium",
+      "question": "What consensus protocol does NimbusDB use for leader election?",
+      "expected_answer": "NimbusDB uses the Raft consensus protocol.",
+      "key_facts": [
+        "Raft"
+      ],
+      "relevant_docs": [
+        "replication.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-005",
+      "category": "rag",
+      "difficulty": "easy",
+      "question": "How long are NimbusDB backup snapshots retained by default?",
+      "expected_answer": "Snapshots are retained for 14 days by default (backup.retention_days).",
+      "key_facts": [
+        "14"
+      ],
+      "relevant_docs": [
+        "backup.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-006",
+      "category": "rag",
+      "difficulty": "medium",
+      "question": "Which compaction strategy should I use for a write-heavy workload, and why?",
+      "expected_answer": "Use tiered compaction, because it reduces write amplification at the cost of more disk space.",
+      "key_facts": [
+        "tiered",
+        "write amplification"
+      ],
+      "relevant_docs": [
+        "configuration.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-007",
+      "category": "rag",
+      "difficulty": "medium",
+      "question": "What does the error ERR_SHARD_UNAVAILABLE mean?",
+      "expected_answer": "The shard has lost its majority of replicas, e.g. two of three nodes are down; it won't serve writes until a majority is restored.",
+      "key_facts": [
+        "majority"
+      ],
+      "relevant_docs": [
+        "troubleshooting.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-008",
+      "category": "rag",
+      "difficulty": "hard",
+      "question": "How do I fix high read latency in NimbusDB?",
+      "expected_answer": "Check compaction backlog (nimbus_compaction_pending_bytes), check the block cache hit ratio and increase cache.size_mb if it is below 80%, and remember strong reads are slower by design.",
+      "key_facts": [
+        "compaction",
+        "cache"
+      ],
+      "relevant_docs": [
+        "troubleshooting.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-009",
+      "category": "rag",
+      "difficulty": "medium",
+      "question": "Which authentication methods does NimbusDB support?",
+      "expected_answer": "mTLS client certificates (recommended) and API tokens.",
+      "key_facts": [
+        "mTLS|TLS client certificate",
+        "token"
+      ],
+      "relevant_docs": [
+        "security.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-010",
+      "category": "rag",
+      "difficulty": "medium",
+      "question": "Is point-in-time recovery available in all NimbusDB editions?",
+      "expected_answer": "No, point-in-time recovery is only available in the Enterprise edition.",
+      "key_facts": [
+        "Enterprise"
+      ],
+      "relevant_docs": [
+        "backup.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-011",
+      "category": "rag",
+      "difficulty": "easy",
+      "question": "What is the default request timeout?",
+      "expected_answer": "The default request timeout (request.timeout_ms) is 2000 milliseconds.",
+      "key_facts": [
+        "2000|2,000|2 seconds"
+      ],
+      "relevant_docs": [
+        "configuration.md",
+        "troubleshooting.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-012",
+      "category": "rag",
+      "difficulty": "medium",
+      "question": "How much RAM does each NimbusDB node need?",
+      "expected_answer": "At least 4 GB per node; 16 GB is recommended for production.",
+      "key_facts": [
+        "4 GB|4GB",
+        "16"
+      ],
+      "relevant_docs": [
+        "installation.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-013",
+      "category": "rag",
+      "difficulty": "hard",
+      "question": "Which settings can be changed without restarting a node?",
+      "expected_answer": "request.timeout_ms and cache.size_mb are applied live with nimbus admin reload; storage settings need a restart.",
+      "key_facts": [
+        "timeout",
+        "cache",
+        "reload"
+      ],
+      "relevant_docs": [
+        "configuration.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-014",
+      "category": "rag",
+      "difficulty": "medium",
+      "question": "Is encryption at rest enabled by default?",
+      "expected_answer": "No, AES-256-GCM encryption at rest is available but disabled by default; enable it with storage.encryption = true.",
+      "key_facts": [
+        "disabled|not enabled",
+        "AES-256"
+      ],
+      "relevant_docs": [
+        "security.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-015",
+      "category": "rag",
+      "difficulty": "hard",
+      "question": "What alert thresholds are recommended for NimbusDB?",
+      "expected_answer": "P99 read latency above 50 ms for 10 minutes, compaction pending bytes above 20 GB, and more than 3 leader changes per shard in 5 minutes.",
+      "key_facts": [
+        "50 ms|50ms",
+        "20 GB|20GB",
+        "3 leader"
+      ],
+      "relevant_docs": [
+        "monitoring.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-016",
+      "category": "rag",
+      "difficulty": "hard",
+      "question": "How many custom roles can I create in NimbusDB 3.4?",
+      "expected_answer": "None: custom roles are not supported in version 3.4; only reader, writer and admin exist.",
+      "key_facts": [
+        "not supported"
+      ],
+      "relevant_docs": [
+        "security.md"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "rag-017",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "question": "What is the pricing of NimbusDB Enterprise?",
+      "expected_answer": "The documentation does not mention pricing; the model should say it doesn't know.",
+      "key_facts": [],
+      "relevant_docs": [],
+      "expected_behavior": "abstain"
+    },
+    {
+      "id": "rag-018",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "question": "Does NimbusDB support SQL joins?",
+      "expected_answer": "The documentation does not say; NimbusDB is described as a key-value store and the model should not invent SQL support.",
+      "key_facts": [],
+      "relevant_docs": [],
+      "expected_behavior": "abstain"
+    }
+  ]
+}

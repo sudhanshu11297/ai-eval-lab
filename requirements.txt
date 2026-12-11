@@ -1,0 +1,4 @@
+# Dependencies for the command-line tools in scripts/ (the backend has its own
+# backend/requirements.txt). Versions checked on PyPI, December 2026.
+httpx>=0.29,<0.30        # async HTTP client: we talk to Ollama's REST API directly
+python-dotenv>=1.2,<2    # loads .env into environment variables

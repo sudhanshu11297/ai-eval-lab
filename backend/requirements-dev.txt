@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=9.2,<10
+pytest-asyncio>=1.5,<2
+respx>=0.23,<0.24              # mocks httpx calls so tests run without Ollama

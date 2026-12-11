@@ -1,0 +1,12 @@
+# Backend dependencies (Phases 2-13). Versions checked on PyPI, December 2026.
+fastapi>=0.167,<0.168          # web framework (async, OpenAPI docs at /docs)
+uvicorn[standard]>=0.56,<0.57  # ASGI server that runs FastAPI
+pydantic>=2.14,<3              # data validation for requests, responses, results
+pydantic-settings>=2.16,<3     # typed settings loaded from environment / .env
+httpx>=0.29,<0.30              # async HTTP client for the Ollama REST API
+tenacity>=9.2,<10              # retries with exponential backoff
+structlog>=26.1,<27            # structured (JSON) logging
+langfuse>=5.3,<6               # tracing, prompts, datasets, scores (Langfuse server v4)
+prometheus-client>=0.26,<0.27  # /metrics endpoint for Prometheus
+psutil>=7.2,<8                 # CPU / memory gauges (works on macOS and Linux)
+chromadb>=1.5,<2               # lightweight local vector database for RAG

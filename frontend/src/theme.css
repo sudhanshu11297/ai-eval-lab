@@ -1,0 +1,101 @@
+/* Dark dashboard theme. Chart colours follow the dataviz reference palette
+   (dark-mode steps); status colours are reserved for pass/fail/warn and always
+   ship with an icon + label, never colour alone. */
+:root {
+  color-scheme: dark;
+  --bg: #111214;
+  --surface-1: #191919;
+  --surface-2: #222326;
+  --border: #2e3034;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --accent: #338ced;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --radius: 10px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 12px; }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0; }
+
+.layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.sidebar { background: var(--surface-1); border-right: 1px solid var(--border); padding: 20px 12px; position: sticky; top: 0; height: 100vh; }
+.brand { font-weight: 700; font-size: 16px; padding: 0 8px 4px; }
+.brand-sub { color: var(--text-secondary); font-size: 12px; padding: 0 8px 18px; }
+.nav a { display: block; padding: 8px 10px; border-radius: 8px; color: var(--text-secondary); margin-bottom: 2px; }
+.nav a.active, .nav a:hover { background: var(--surface-2); color: var(--text-primary); text-decoration: none; }
+.main { padding: 24px 28px 60px; max-width: 1400px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.page-sub { color: var(--text-secondary); margin: 0 0 20px; max-width: 900px; }
+h2 { font-size: 15px; margin: 0 0 12px; }
+h3 { font-size: 13px; margin: 0 0 8px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.grid { display: grid; gap: 16px; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .cols-3, .cols-4, .cols-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+.muted { color: var(--text-secondary); }
+.small { font-size: 12px; }
+
+.stat-label { color: var(--text-secondary); font-size: 12px; }
+.stat-value { font-size: 26px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.stat-note { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+
+button, select, input, textarea {
+  background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 12px; font: inherit;
+}
+textarea { width: 100%; resize: vertical; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: transparent; color: var(--text-secondary); }
+.seg button.on { background: var(--surface-2); color: var(--text-primary); }
+label.check { display: inline-flex; gap: 6px; align-items: center; color: var(--text-secondary); }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--surface-2); }
+td.num, th.num { text-align: right; }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); white-space: nowrap; }
+.badge.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, transparent); }
+.badge.bad { color: var(--critical); border-color: color-mix(in srgb, var(--critical) 40%, transparent); }
+.badge.warn { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 40%, transparent); }
+.badge.method-llm_judge { color: #9887ef; }
+.badge.method-deterministic { color: var(--text-secondary); }
+.badge.method-human { color: #e24d8b; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+.error-box { border: 1px solid color-mix(in srgb, var(--critical) 50%, transparent); background: color-mix(in srgb, var(--critical) 10%, transparent); padding: 10px 12px; border-radius: 8px; }
+.info-box { border: 1px solid var(--border); background: var(--surface-2); padding: 10px 12px; border-radius: 8px; color: var(--text-secondary); }
+.response { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; max-height: 320px; overflow: auto; }
+.chat-bubble { padding: 10px 12px; border-radius: 10px; max-width: 80%; white-space: pre-wrap; }
+.chat-user { background: color-mix(in srgb, var(--accent) 22%, var(--surface-2)); align-self: flex-end; }
+.chat-assistant { background: var(--surface-2); align-self: flex-start; }
+.progress { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.progress > div { height: 100%; background: var(--accent); }
+details summary { cursor: pointer; color: var(--text-secondary); }
+.chart-tooltip { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; }

@@ -1,0 +1,95 @@
+# Grafana-managed alert rules (Phase 9).
+# __LATENCY_THRESHOLD__ and __ERROR_RATE_THRESHOLD__ are replaced at container
+# start from LLM_LATENCY_ALERT_SECONDS / LLM_ERROR_RATE_ALERT in .env
+# (see the grafana service in docker-compose.yml).
+#
+# Each rule: query A (PromQL, one series per model) -> expression C (threshold).
+# "for: 2m" means the condition must hold for 2 minutes before firing, which
+# avoids alerting on a single cold-start spike.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: llm-lab-alerts
+    folder: LLM Lab
+    interval: 1m
+    rules:
+      - uid: llm-p95-latency-high
+        title: Model P95 latency above threshold
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: histogram_quantile(0.95, sum by (le, model) (rate(llm_inference_duration_seconds_bucket{purpose="answer"}[5m])))
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [__LATENCY_THRESHOLD__]}
+        for: 2m
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning, team: ai-eval-lab}
+        annotations:
+          summary: "P95 latency of {{ $labels.model }} is {{ humanize $values.A.Value }}s"
+          description: "P95 answer latency has been above __LATENCY_THRESHOLD__s for 2 minutes. Check Langfuse traces for this model sorted by latency: look at load time (cold start), prompt size and whether the model spilled to CPU."
+
+      - uid: llm-error-rate-high
+        title: Model error rate above threshold
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: sum by (model) (rate(llm_requests_total{status="error"}[5m])) / sum by (model) (rate(llm_requests_total[5m]))
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [__ERROR_RATE_THRESHOLD__]}
+        for: 2m
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: critical, team: ai-eval-lab}
+        annotations:
+          summary: "Error rate of {{ $labels.model }} is {{ humanizePercentage $values.A.Value }}"
+          description: "More than __ERROR_RATE_THRESHOLD__ of calls to this model failed over 5 minutes. Break down llm_failed_requests_total by reason (timeout, unavailable, empty_response, invalid_output)."
+
+      - uid: online-eval-fail-rate-high
+        title: Online evaluation fail rate above 50%
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 1800, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: sum by (evaluator) (increase(eval_results_total{mode="online",result="fail"}[30m])) / clamp_min(sum by (evaluator) (increase(eval_results_total{mode="online",result=~"pass|fail"}[30m])), 1)
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [0.5]}
+        for: 5m
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning, team: ai-eval-lab}
+        annotations:
+          summary: "Online evaluator {{ $labels.evaluator }} is failing on more than half of live traffic"
+          description: "Quality alert from automated judges. Remember these are LLM-judge opinions: open Langfuse, filter scores by this evaluator, and read a sample before acting."

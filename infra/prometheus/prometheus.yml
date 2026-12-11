@@ -1,0 +1,23 @@
+# Prometheus configuration (Phase 8).
+#
+# Prometheus PULLS metrics: every scrape_interval it sends GET /metrics to each
+# target and stores every sample as (metric name + labels, timestamp, value).
+global:
+  scrape_interval: 15s      # how often to scrape. Lower = finer graphs, more storage.
+  evaluation_interval: 15s  # how often recording/alerting rules would be evaluated
+
+scrape_configs:
+  # The FastAPI backend. Inside Docker Compose, services reach each other by
+  # service name ("backend"). If you run the backend natively on your Mac
+  # instead, change the target to host.docker.internal:8000.
+  - job_name: ai-eval-backend
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["backend:8000"]
+        labels:
+          app: ai-eval-lab
+
+  # Prometheus monitors itself too (scrape duration, series count...).
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

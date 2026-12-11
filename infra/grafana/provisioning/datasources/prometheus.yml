@@ -1,0 +1,13 @@
+# Grafana reads this at startup and creates the Prometheus data source, so the
+# dashboards work without clicking anything. Grafana runs PromQL queries against
+# this URL whenever a panel refreshes.
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      timeInterval: 15s   # match the scrape interval so rate() windows make sense

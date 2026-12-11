@@ -1,0 +1,29 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node (Phase 3+)
+node_modules/
+dist/
+
+# Local data produced by runs (Phase 6+)
+data/
+*.sqlite
+*.db
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# Archives
+*.zip

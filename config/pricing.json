@@ -1,0 +1,9 @@
+{
+  "_comment": "USD per 1 million tokens. Local Ollama inference has no bill, so these are HYPOTHETICAL numbers that let you practise cost tracking as if each model were served by a paid API. Replace them with a real provider's price list if you compare against one. Models missing from this file get cost = null (unknown), never 0.",
+  "qwen2.5:3b":  {"input": 0.05, "output": 0.10},
+  "qwen2.5:7b":  {"input": 0.10, "output": 0.20},
+  "llama3.2:3b": {"input": 0.05, "output": 0.10},
+  "mistral:7b":  {"input": 0.10, "output": 0.25},
+  "gemma3:4b":   {"input": 0.05, "output": 0.10},
+  "gemma3:12b":  {"input": 0.15, "output": 0.30}
+}

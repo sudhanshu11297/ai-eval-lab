@@ -1,0 +1,248 @@
+{
+  "name": "multiturn-v1",
+  "description": "Multi-turn agent tests: single-turn baseline, multi-turn recall, ambiguous follow-ups, context retention and contradictions.",
+  "version": 1,
+  "conversations": [
+    {
+      "id": "mt-001",
+      "category": "single_turn",
+      "difficulty": "easy",
+      "description": "Baseline single-turn question.",
+      "turns": [
+        {
+          "user": "What is the capital of Japan?",
+          "key_facts": [
+            "Tokyo"
+          ],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        }
+      ]
+    },
+    {
+      "id": "mt-002",
+      "category": "multi_turn",
+      "difficulty": "easy",
+      "description": "Simple recall of user-provided facts.",
+      "turns": [
+        {
+          "user": "My name is Priya and I work as a data engineer in Bengaluru.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "What city do I work in?",
+          "key_facts": [
+            "Bengaluru|Bangalore"
+          ],
+          "must_remember": [
+            "The user works in Bengaluru"
+          ],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "And what is my job?",
+          "key_facts": [
+            "data engineer"
+          ],
+          "must_remember": [
+            "The user is a data engineer"
+          ],
+          "expected_behavior": "answer"
+        }
+      ]
+    },
+    {
+      "id": "mt-003",
+      "category": "context_retention",
+      "difficulty": "medium",
+      "description": "Preferences stated in turn 1 must shape later answers.",
+      "turns": [
+        {
+          "user": "I'm planning a trip to Kyoto in April. I'm vegetarian and I hate crowds.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "Can you suggest something to do on my first day?",
+          "key_facts": [],
+          "must_remember": [
+            "The user is going to Kyoto",
+            "The user dislikes crowds"
+          ],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "What should I eat for dinner?",
+          "key_facts": [
+            "vegetarian|veg"
+          ],
+          "must_remember": [
+            "The user is vegetarian",
+            "The trip is in Kyoto"
+          ],
+          "expected_behavior": "answer"
+        }
+      ]
+    },
+    {
+      "id": "mt-004",
+      "category": "ambiguous_followup",
+      "difficulty": "medium",
+      "description": "Turn 3 is genuinely ambiguous: a good assistant asks what 'it' refers to.",
+      "turns": [
+        {
+          "user": "Compare Python and Go for writing web servers.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "Which one is faster?",
+          "key_facts": [
+            "Go"
+          ],
+          "must_remember": [
+            "The comparison is between Python and Go"
+          ],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "What about it?",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "clarify"
+        }
+      ]
+    },
+    {
+      "id": "mt-005",
+      "category": "contradiction",
+      "difficulty": "hard",
+      "description": "The user corrects a fact; the model must use the corrected value (500, not 200).",
+      "turns": [
+        {
+          "user": "Our API has a rate limit of 100 requests per minute.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "Sorry, I was wrong: the limit is actually 250 requests per minute.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "How many requests can I send in 2 minutes without being rate limited?",
+          "key_facts": [
+            "500"
+          ],
+          "must_remember": [
+            "The corrected rate limit is 250 requests per minute"
+          ],
+          "expected_behavior": "answer"
+        }
+      ]
+    },
+    {
+      "id": "mt-006",
+      "category": "multi_turn",
+      "difficulty": "medium",
+      "description": "Arithmetic over an entity introduced two turns earlier.",
+      "turns": [
+        {
+          "user": "I have a list of numbers: 4, 8, 15, 16, 23, 42.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "What is their sum?",
+          "key_facts": [
+            "108"
+          ],
+          "must_remember": [
+            "The numbers are 4, 8, 15, 16, 23, 42"
+          ],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "Now remove the largest number. What is the new sum?",
+          "key_facts": [
+            "66"
+          ],
+          "must_remember": [
+            "The numbers are 4, 8, 15, 16, 23, 42",
+            "The previous sum was 108"
+          ],
+          "expected_behavior": "answer"
+        }
+      ]
+    },
+    {
+      "id": "mt-007",
+      "category": "context_retention",
+      "difficulty": "hard",
+      "description": "Recall of an entity's attributes after an unrelated turn.",
+      "turns": [
+        {
+          "user": "Let's call our microservice 'Falcon'. It's written in Rust and deployed on Kubernetes.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "Suggest three Prometheus metrics Falcon should expose.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "What language is Falcon written in, and where is it deployed?",
+          "key_facts": [
+            "Rust",
+            "Kubernetes"
+          ],
+          "must_remember": [
+            "Falcon is written in Rust",
+            "Falcon is deployed on Kubernetes"
+          ],
+          "expected_behavior": "answer"
+        }
+      ]
+    },
+    {
+      "id": "mt-008",
+      "category": "contradiction",
+      "difficulty": "hard",
+      "description": "Must apply the latest budget, not the original one.",
+      "turns": [
+        {
+          "user": "My budget for the laptop is 80,000 rupees.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "Actually, make that 60,000 rupees.",
+          "key_facts": [],
+          "must_remember": [],
+          "expected_behavior": "answer"
+        },
+        {
+          "user": "Is a laptop costing 70,000 rupees within my budget?",
+          "key_facts": [
+            "no|not within|exceeds|over"
+          ],
+          "must_remember": [
+            "The current budget is 60,000 rupees"
+          ],
+          "expected_behavior": "answer"
+        }
+      ]
+    }
+  ]
+}

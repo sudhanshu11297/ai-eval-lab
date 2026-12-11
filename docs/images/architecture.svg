@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/>
+    </marker>
+    <style>
+      .title { fill:#e6edf3; font-size:16px; font-weight:700; }
+      .line { fill:#c9d1d9; font-size:13px; }
+      .muted { fill:#8b949e; font-size:12px; }
+      .group { fill:#8b949e; font-size:12px; font-weight:700; letter-spacing:2px; }
+      .label { fill:#e6edf3; font-size:12px; }
+      .edge { stroke:#8b949e; stroke-width:1.8; fill:none; marker-end:url(#arrow); }
+      .lblbg { fill:#0d1117; }
+    </style>
+  </defs>
+  <rect width="1200" height="660" fill="#0d1117"/>
+  <text x="600" y="34" text-anchor="middle" fill="#e6edf3" font-size="20" font-weight="700">AI Evaluation &amp; Observability Lab — architecture</text>
+
+  <!-- groups -->
+  <rect x="20" y="60" width="300" height="580" rx="14" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="40" y="84" class="group">YOUR MAC (NATIVE)</text>
+  <rect x="370" y="60" width="810" height="580" rx="14" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="390" y="84" class="group">DOCKER COMPOSE</text>
+
+  <!-- Browser -->
+  <rect x="40" y="100" width="260" height="110" rx="10" fill="#161b26" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="60" y="130" class="title">Browser</text>
+  <text x="60" y="155" class="line">you</text>
+  <text x="60" y="176" class="line">thumbs up / down feedback</text>
+
+  <!-- Ollama -->
+  <rect x="40" y="290" width="260" height="300" rx="10" fill="#161b26" stroke="#338ced" stroke-width="2"/>
+  <text x="60" y="320" class="title">Ollama :11434</text>
+  <text x="60" y="348" class="muted">CANDIDATES</text>
+  <text x="60" y="368" class="line">qwen2.5:3b</text>
+  <text x="60" y="388" class="line">llama3.2:3b</text>
+  <text x="60" y="408" class="line">mistral:7b</text>
+  <text x="60" y="436" class="muted">JUDGE</text>
+  <text x="60" y="456" class="line">gemma3:4b</text>
+  <text x="60" y="474" class="muted">(different vendor)</text>
+  <text x="60" y="502" class="muted">EMBEDDINGS</text>
+  <text x="60" y="522" class="line">nomic-embed-text</text>
+  <text x="60" y="560" class="line">Metal GPU</text>
+
+  <!-- Dashboard -->
+  <rect x="400" y="100" width="360" height="100" rx="10" fill="#161b26" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="420" y="130" class="title">React dashboard :8080</text>
+  <text x="420" y="155" class="line">7 pages · Recharts</text>
+  <text x="420" y="176" class="line">served by nginx</text>
+
+  <!-- Backend -->
+  <rect x="400" y="260" width="360" height="360" rx="10" fill="#161b26" stroke="#00a888" stroke-width="2"/>
+  <text x="420" y="290" class="title">FastAPI backend :8000</text>
+  <text x="420" y="318" class="muted">MODEL GATEWAY</text>
+  <text x="420" y="338" class="line">ModelGateway · ChaosAdapter · OllamaAdapter</text>
+  <text x="420" y="358" class="line">retries · timeouts · concurrency limit · cost</text>
+  <text x="420" y="386" class="muted">EVALUATION ENGINE</text>
+  <text x="420" y="406" class="line">12 evaluators: deterministic,</text>
+  <text x="420" y="426" class="line">LLM-as-a-judge, human</text>
+  <text x="420" y="446" class="line">offline runs · async online eval queue</text>
+  <text x="420" y="474" class="muted">RAG &amp; AGENT</text>
+  <text x="420" y="494" class="line">RAG with Chroma, top-K retrieval</text>
+  <text x="420" y="514" class="line">multi-turn agent</text>
+  <text x="420" y="542" class="muted">OPERATIONS</text>
+  <text x="420" y="562" class="line">SQLite results · /metrics</text>
+  <text x="420" y="582" class="line">structured logs · rate limiting</text>
+
+  <!-- Langfuse -->
+  <rect x="840" y="100" width="320" height="230" rx="10" fill="#161b26" stroke="#e76624" stroke-width="2"/>
+  <text x="860" y="130" class="title">Langfuse v4 :3000</text>
+  <text x="860" y="158" class="line">traces · spans · generations</text>
+  <text x="860" y="178" class="line">sessions · scores · prompt versions</text>
+  <text x="860" y="198" class="line">datasets · experiments</text>
+  <text x="860" y="218" class="line">human feedback</text>
+  <text x="860" y="254" class="muted">web + worker · postgres</text>
+  <text x="860" y="274" class="muted">clickhouse · redis · minio</text>
+
+  <!-- Prometheus -->
+  <rect x="840" y="380" width="320" height="90" rx="10" fill="#161b26" stroke="#d28e05" stroke-width="2"/>
+  <text x="860" y="410" class="title">Prometheus :9090</text>
+  <text x="860" y="434" class="line">scrapes /metrics</text>
+  <text x="860" y="454" class="muted">no high-cardinality labels</text>
+
+  <!-- Grafana -->
+  <rect x="840" y="530" width="320" height="90" rx="10" fill="#161b26" stroke="#d28e05" stroke-width="2"/>
+  <text x="860" y="560" class="title">Grafana :3001</text>
+  <text x="860" y="584" class="line">33-panel dashboard</text>
+  <text x="860" y="604" class="line">3 alert rules</text>
+
+  <!-- edges -->
+  <path class="edge" d="M300,155 L398,155"/>
+
+  <path class="edge" d="M580,200 L580,258"/>
+  <text x="590" y="234" class="label">/api</text>
+
+  <path class="edge" d="M400,440 L302,440"/>
+  <text x="343" y="424" class="label" text-anchor="middle">chat</text>
+  <text x="343" y="462" class="label" text-anchor="middle">embed</text>
+
+  <path class="edge" d="M760,300 L838,300"/>
+  <text x="799" y="280" class="label" text-anchor="middle">OTLP traces</text>
+  <text x="799" y="320" class="label" text-anchor="middle">&amp; scores</text>
+
+  <path class="edge" d="M840,425 L762,425"/>
+  <text x="801" y="412" class="label" text-anchor="middle">scrape</text>
+
+  <path class="edge" d="M1000,530 L1000,472"/>
+  <text x="1010" y="506" class="label">PromQL</text>
+</svg>

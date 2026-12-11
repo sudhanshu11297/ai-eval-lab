@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: llm-lab
+    folder: LLM Lab
+    type: file
+    disableDeletion: false
+    allowUiUpdates: true      # you may edit in the UI; export JSON back to the repo to keep changes
+    options:
+      path: /var/lib/grafana/dashboards
